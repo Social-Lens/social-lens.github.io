@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Explore model performance, beliefs, and social behavior across 200 recorded Mafia and Avalon games." />
+  <meta name="color-scheme" content="light" />
+  <meta property="og:title" content="Social Lens · Metrics" />
+  <meta property="og:description" content="Compare seven language models on 35 Mafia and 34 Avalon measures, with 95% intervals." />
+  <meta property="og:type" content="website" />
+  <title>Social Lens · Metrics</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css?v=ui-4" />
+  <script type="module" src="./metrics.js?v=ui-4"></script>
+</head>
+<body>
+  <a class="skip" href="#metrics">Skip to metrics</a>
+  <header class="topbar">
+    <a class="brand" href="./"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="sl-g" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5ef0ff"/><stop offset=".5" stop-color="#6d7cff"/><stop offset="1" stop-color="#c06bff"/></linearGradient></defs><g class="blades"><path d="M39.19 26.26L56.37 34.54A24.5 24.5 0 0 1 45.21 52.63Z" fill="url(#sl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/><path d="M40.97 34.05L45.21 52.63A24.5 24.5 0 0 1 24.11 55.19Z" fill="url(#sl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/><path d="M35.99 40.29L24.11 55.19A24.5 24.5 0 0 1 8.94 40.29Z" fill="url(#sl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/><path d="M28.01 40.29L8.94 40.29A24.5 24.5 0 0 1 11.14 19.14Z" fill="url(#sl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/><path d="M23.03 34.05L11.14 19.14A24.5 24.5 0 0 1 29.05 7.68Z" fill="url(#sl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/><path d="M24.81 26.26L29.05 7.68A24.5 24.5 0 0 1 49.18 14.53Z" fill="url(#sl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/><path d="M32 22.8L49.18 14.53A24.5 24.5 0 0 1 56.37 34.54Z" fill="url(#sl-g)" stroke="#0a0f1d" stroke-width="2" stroke-linejoin="round"/></g><path d="M32 22.8L39.19 26.26L40.97 34.05L35.99 40.29L28.01 40.29L23.03 34.05L24.81 26.26Z" fill="#0a0f1d"/><circle cx="32" cy="32" r="29.2" fill="none" stroke="url(#sl-g)" stroke-width="1.2" opacity=".55"/><g class="seats"><circle cx="44.67" cy="5.69" r="3.6" fill="#338ced" stroke="#0a0f1d" stroke-width="1.6"/><circle cx="60.47" cy="25.5" r="3.6" fill="#e76624" stroke="#0a0f1d" stroke-width="1.6"/><circle cx="54.83" cy="50.21" r="3.6" fill="#00a888" stroke="#0a0f1d" stroke-width="1.6"/><circle cx="32" cy="61.2" r="3.6" fill="#d28e05" stroke="#0a0f1d" stroke-width="1.6"/><circle cx="9.17" cy="50.21" r="3.6" fill="#e24d8b" stroke="#0a0f1d" stroke-width="1.6"/><circle cx="3.53" cy="25.5" r="3.6" fill="#0aac23" stroke="#0a0f1d" stroke-width="1.6"/><circle cx="19.33" cy="5.69" r="3.6" fill="#9887ef" stroke="#0a0f1d" stroke-width="1.6"/></g><path class="eye" d="M24.8 32Q32 23.8 39.2 32Q32 40.2 24.8 32Z" fill="#eef2ff"/><circle class="iris" cx="32" cy="32" r="3.3" fill="#38d9f5"/><circle cx="32" cy="32" r="1.5" fill="#0a0f1d"/></svg><span class="brand-name"><span class="brand-word">Social</span> <strong>Lens</strong></span></a>
+    <nav aria-label="Site"><span class="release">Dataset 0.0.1</span><a href="./paper/">Paper</a><a href="https://github.com/Social-Lens/social-lens.github.io">GitHub</a><a href="#methodology">About the metrics</a></nav>
+  </header>
+  <main>
+    <nav class="view-tabs" aria-label="Archive views"><a href="./leaderboard.html">Leaderboard</a><a href="./">Replays</a><a href="./metrics.html" aria-current="page">Metrics</a><a href="./data.html">Data &amp; API</a></nav>
+    <section class="intro">
+      <div><p class="eyebrow">THE SOCIAL DEDUCTION ARCHIVE</p><h1>From moves <span class="hl">to measures.</span></h1><p>Compare outcomes, beliefs, and social behavior across seven models.</p></div>
+      <div class="intro-actions"><a class="button-link" href="./leaderboard.html">See the Elo leaderboard →</a><a class="button-link" href="./data/metrics.json" download>Download metrics JSON</a></div>
+    </section>
+    <p id="metrics-error" class="error" role="alert" hidden></p>
+    <section id="metrics" tabindex="-1" aria-busy="true">
+      <div class="metrics-toolbar">
+        <div class="tabs" role="group" aria-label="Metrics game"><button data-kind="mafia" aria-pressed="true">Mafia</button><button data-kind="avalon" aria-pressed="false">Avalon</button></div>
+        <p class="muted">Dataset 0.0.1 · November 18–19, 2026 · 100 games per game type</p>
+      </div>
+      <div id="metrics-overview" class="metrics-overview" aria-label="Game totals"></div>
+      <section class="panel metric-panel" aria-labelledby="comparison-title">
+        <div class="metric-heading"><div><p class="eyebrow">MODEL COMPARISON</p><h2 id="comparison-title">Compare a metric</h2></div><label class="metric-picker">Metric<select id="metric-select" disabled></select></label></div>
+        <div class="metric-context"><div><h3 id="metric-title">Loading metrics…</h3><p id="metric-description" class="muted"></p><p id="metric-leaderboard-link" class="metric-link" hidden><a href="./leaderboard.html">Open this rating as a sortable leaderboard →</a></p></div><div id="metric-pooled" class="metric-pooled"></div></div>
+        <div id="comparison-chart" class="comparison-chart" aria-label="Model comparison chart"></div>
+        <p class="muted metric-caption">Dots show estimates. Lines show 95% intervals from 1,000 resamples of whole games. Model order is fixed, not a ranking.</p>
+        <div class="metric-table-wrap" tabindex="0" role="region" aria-label="Model comparison values"><table class="metric-table"><caption class="sr-only">Exact comparison values and sample sizes</caption><thead><tr><th scope="col">Model</th><th scope="col">Estimate</th><th scope="col">95% interval</th><th scope="col">Numerator / denominator</th><th scope="col">Games</th></tr></thead><tbody id="comparison-values"></tbody></table></div>
+        <p class="muted metric-caption">Denominators depend on the metric: seats, ballots, speeches, belief pairs, or other eligible observations. Multiple observations can come from one game. Numerators may be fractional or signed sums.</p>
+      </section>
+      <section class="panel metric-panel" aria-labelledby="trend-title">
+        <div class="metric-heading"><div><p class="eyebrow">OVER THE COURSE OF A GAME</p><h2 id="trend-title">Faction deduction by day</h2></div><div class="trend-controls"><label>Model<select id="trend-model" disabled></select></label><label>Checkpoint<select id="trend-phase" disabled><option value="post">After vote / mission result</option><option value="pre">Start of day / mission</option></select></label></div></div>
+        <p id="trend-description" class="muted"></p>
+        <div id="trend-chart" class="trend-chart"></div>
+        <div class="metric-table-wrap" tabindex="0" role="region" aria-label="Trend values"><table class="metric-table"><caption class="sr-only">Faction deduction by checkpoint</caption><thead><tr><th scope="col">Checkpoint</th><th scope="col">Accuracy</th><th scope="col">95% interval</th><th scope="col">Always-good baseline (pooled)</th><th scope="col">Observations</th><th scope="col">Games</th></tr></thead><tbody id="trend-values"></tbody></table></div>
+        <p class="muted metric-caption">Later checkpoints include only surviving observers in games still running. Smaller, selected samples can change the apparent trend; these are not the same players followed to the end.</p>
+      </section>
+    </section>
+    <section id="methodology" class="panel metric-panel" aria-labelledby="method-title">
+      <p class="eyebrow">READING THE RESULTS</p><h2 id="method-title">Definitions, samples, and uncertainty</h2>
+      <div class="method-grid">
+        <div><h3>One published snapshot</h3><p>The values come directly from the paper-metrics results bundled with release 0.0.1. They cover the same 100 Mafia and 100 Avalon game IDs as the replays. The browser loads saved aggregates; no models or judges are called.</p><p>Overview counts come from the replay manifest. The source report’s survey-call counters include more calls than the accepted belief reports exported for replay, so they are not used as replay survey counts.</p></div>
+        <div><h3>What the estimates mean</h3><p>Most metrics pool their numerator and denominator over all eligible observations. “All models” is a pooled estimate, not the average of the seven model estimates. Intervals resample whole games, preserving the dependence between observations within each game.</p><p>Role assignments and sample sizes differ across models. Small cells and overlapping intervals do not establish a reliable ordering. Some behavioral measures are unstable with only 100 games.</p></div>
+        <div><h3>Beliefs and role knowledge</h3><p>Mafia detection AUC uses town observers’ final pre-vote survey each day and counts ties as half. Avalon’s Servant measures exclude Merlin and evil players, who already know some roles. Mafia top-1 role accuracy counts tied top guesses as wrong.</p><p>Faction deduction predicts good when P(good) ≥ 0.5 and excludes the observer’s own row. The trend uses villagers in Mafia and Loyal Servants in Avalon. Compare it with the always-good baseline.</p></div>
+        <div><h3>Social behavior and ratings</h3><p>False-accusation rates count evil speeches accusing a genuinely good player; they do not measure every kind of deception. Accusation honesty compares the target with the speaker’s highest private suspicion among living players; ties count as honest.</p><p>Solo Elo starts at 1500 with K = 32 and scale 400, averages pairwise updates, and is recentered to mean 1500. It is relative within a game type. Belief updates describe self-reports, not verified internal reasoning.</p></div>
+      </div>
+      <p id="metrics-provenance" class="muted metric-caption"></p>
+    </section>
+    <footer>Social Lens <span>Seven models. Two games. A shared record.</span><a href="./leaderboard.html">Leaderboard</a><a href="./data.html">Use the data</a><a href="./data/manifest.json">Dataset manifest</a></footer>
+  </main>
+  <noscript>This viewer needs JavaScript. <a href="./data/metrics.json">Download the metrics JSON</a> to inspect the results.</noscript>
+</body>
+</html>
