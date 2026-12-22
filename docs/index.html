@@ -148,13 +148,12 @@
           </p>
           <p>
             In 100 runs of each game with seven models, shared majority-side wins could not separate the models, but
-            behavior did. As Villagers in Mafia, MiniMax M3.1 Flash changed its vote after accusations much more readily
-            than the other models, and Claude Haiku 5.5 much less, for true and false accusations alike (33% vs. 7%
-            after false accusations). Accusations by Gemini 3.8 Flash moved votes in Mafia 1.4 times as often as the
-            other models (averaged over games). Shared beliefs were also associated with outcomes—the Town’s mean
-            suspicion separated Mafia in games it won (AUC 0.83) versus lost (0.47)—though this link is partly
-            mechanical because votes closely follow stated intentions and, on day 1, largely reflects which models hold
-            the Mafia seats. We release the platform, metrics, and all game records.
+            behavior did. As Villagers in Mafia, MiniMax M3.1 Flash changed its vote after false accusations much more
+            readily than the other models, and Claude Haiku 5.5 much less, without models differing in true-versus-false
+            discrimination. Accusations by Gemini 3.8 Flash moved votes in Mafia 1.4 times as often as the other models.
+            Shared beliefs also tracked outcomes: the Town’s mean suspicion separated Mafia in games it won (AUC 0.83)
+            versus lost (0.47). This link is partly mechanical, as votes closely follow stated intentions, and on day 1
+            largely reflects which models hold the Mafia seats. We release the platform, metrics, and all game records.
           </p>
         </div>
       </section>
